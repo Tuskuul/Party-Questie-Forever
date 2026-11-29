@@ -1,0 +1,64 @@
+name: Check and tag companion
+
+on:
+  push:
+    branches: [main, beta, alpha]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: companion-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        host:
+          - 939dd87d598e0a7ce04a59a068e7b7104ed68c4b
+          - 735f2f0c1a643728bda98de7457d81fda3138f96
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lua
+        run: sudo apt-get update && sudo apt-get install -y lua5.4 liblua5.4-0
+      - name: Check companion syntax and package
+        run: |
+          python3 run_checks.py
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Check out supported PQF host
+        uses: actions/checkout@v4
+        with:
+          repository: Tuskuul/Parrty-Quests-Forever
+          ref: ${{ matrix.host }}
+          path: .test-host
+          persist-credentials: false
+      - name: Load companion into host test fixture
+        run: |
+          mkdir -p .test-host/PartyQuestieForever
+          cp Bootstrap.lua TrackerTabs.lua QuestieTabs.lua Settings.lua .test-host/PartyQuestieForever/
+      - name: Test Questie and Blizzard providers
+        working-directory: .test-host
+        run: |
+          lua5.4 ../tests/questie-tabs.lua
+          lua5.4 ../tests/blizzard-tabs.lua
+
+  tag:
+    needs: compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish missing version tag
+        env:
+          RELEASE_BRANCH: ${{ github.ref_name }}
+          RELEASE_COMMIT: ${{ github.sha }}
+          PREVIOUS_COMMIT: ${{ github.event.before }}
+        run: python3 tools/auto_tag.py --branch "$RELEASE_BRANCH" --commit "$RELEASE_COMMIT" --previous "$PREVIOUS_COMMIT"

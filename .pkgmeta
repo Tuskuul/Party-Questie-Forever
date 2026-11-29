@@ -1,0 +1,11 @@
+package-as: PartyQuestieForever
+manual-changelog: CHANGELOG.txt
+required-dependencies:
+    - party-quests-forever
+    - questie
+ignore:
+    - .github
+    - tests
+    - tools
+    - run_checks.py
+    - docs
