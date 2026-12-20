@@ -32,7 +32,7 @@ Disable the companion and reload to return to Party Quests Forever's normal Ques
 
 ## Compatibility and support
 
-Version 0.2.0-beta1 adds manual Party pane sizing. Automated compatibility checks cover PQF 1.2.0, 1.2.1-beta2 and stable 1.2.2. Automated checks cover tracker ownership, tab visibility, movement, scaling, manual resizing and saved dimensions, short/overflowing logs, screen limits, combat queues and transitions between Questie and Blizzard providers. In-game appearance has been confirmed; please report client-specific errors with your addon versions and reproduction steps.
+Version 0.2.0-beta2 fixes horizontal drag snap-back in manual Party pane sizing. Automated compatibility checks cover PQF 1.2.0, 1.2.1-beta2 and stable 1.2.2. Automated checks cover tracker ownership, tab visibility, movement, scaling, manual resizing and saved dimensions, short/overflowing logs, screen limits, combat queues and transitions between Questie and Blizzard providers. In-game appearance has been confirmed; please report client-specific errors with your addon versions and reproduction steps.
 
 Report issues in this repository. This is an independent companion and is not an official Questie release.
 

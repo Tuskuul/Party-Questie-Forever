@@ -89,7 +89,7 @@ function A:SizeTrackerSidebar(...)
     f.maxScroll=math.max(0,content-viewport)
     f.hint:SetShown(overflow and not f.viewCollapsed)
     local collapsed=f.questiePlain==true and f.questieCollapsedHeight or (padding-14)
-    f:SetHeight(f.viewCollapsed and collapsed or limit)
+    if not P.resizing or f.viewCollapsed then f:SetHeight(f.viewCollapsed and collapsed or limit) end
     if (f.scroll:GetVerticalScroll() or 0)>f.maxScroll then f.scroll:SetVerticalScroll(f.maxScroll) end
 end
 local tick,leave=A.TrackerTabsTick,A.LeaveTrackerTabs

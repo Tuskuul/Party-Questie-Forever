@@ -149,8 +149,11 @@ assert(f.scale==0.8 and f.width==360 and f.point[4]==1000)
 root.height=25;A:TrackerIntegrationTick();assert(f.heightLimit==600,'minimized tracker crushed party rows')
 -- Manual dimensions remain independent of Questie's quest count and party content.
 local startCount,stopCount=0,0
-function f:StartSizing(direction) assert(not locked and direction=='BOTTOMRIGHT');startCount=startCount+1 end
-function f:StopMovingOrSizing() stopCount=stopCount+1 end
+function f:StartSizing(direction) assert(not locked and direction=='BOTTOMRIGHT');startCount=startCount+1;self.engineSizing=true end
+function f:StopMovingOrSizing() stopCount=stopCount+1;self.engineSizing=nil end
+local clearPoints,setWidth=f.ClearAllPoints,f.SetWidth
+function f:ClearAllPoints() assert(not self.engineSizing,'layout rewrote anchors during engine sizing');return clearPoints(self) end
+function f:SetWidth(width) assert(not self.engineSizing,'layout rewrote width during engine sizing');return setWidth(self,width) end
 assert(P:SizeMode()=='follow' and not P.resizeGrip.shown,'default stopped following Questie')
 P.db.manualWidth=400;P.db.manualHeight=480;P:SetSizeMode('manual')
 root.width=260;root.height=130;A:TrackerIntegrationTick()

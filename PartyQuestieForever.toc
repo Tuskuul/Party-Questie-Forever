@@ -3,7 +3,7 @@
 ## IconTexture: Interface\AddOns\PartyQuestieForever\Assets\Icon
 ## Notes: Optional Questie tracker tabs for Party Quests Forever. Requires both addons.
 ## Author: Wolfie
-## Version: 0.2.0-beta1
+## Version: 0.2.0-beta2
 ## Dependencies: SimplyPartyQuests, Questie
 ## SavedVariables: PartyQuestieForeverDB
 ## X-PQF-MinVersion: 1.2.0

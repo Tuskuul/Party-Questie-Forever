@@ -207,12 +207,17 @@ function A:TrackerTabsTick()
         local geometry=table.concat({width,ratio},":")
         if t.geometry~=geometry then t.geometry=geometry;self.integration.dirty=true;self.integration.due=nil end
         self:SyncTrackerSidebarAppearance(native)
-        f:SetScale(ratio);t.bar:SetScale(ratio)
+        if not P.resizing then f:SetScale(ratio) end
+        t.bar:SetScale(ratio)
         -- Numeric UIParent anchors do not inherit the native frame's protection.
-        f:ClearAllPoints();f:SetPoint("TOPLEFT",UIParent,"BOTTOMLEFT",left,top)
+        -- StartSizing owns the frame's anchors/dimensions until mouse-up.
+        -- Reanchoring on every layout tick cancels horizontal dragging in WoW.
+        if not P.resizing then
+            f:ClearAllPoints();f:SetPoint("TOPLEFT",UIParent,"BOTTOMLEFT",left,top)
+        end
         t.bar:ClearAllPoints();t.bar:SetPoint("BOTTOMLEFT",UIParent,"BOTTOMLEFT",left,top+2)
         t.bar:SetWidth(math.max(240,math.min(640,width)))
-        f:SetWidth(math.max(240,math.min(640,width)))
+        if not P.resizing then f:SetWidth(math.max(240,math.min(640,width))) end
         f.heightLimit=height or (questie and self:QuestieTabsHeight(native,t) or self:TrackerSidebarHeightLimit(native))
         f.headerOffset=0;f.title:Hide();f.headerArt:Hide()
         f.share:ClearAllPoints();f.share:SetPoint("TOPLEFT",f,"TOPLEFT",7,-3)
