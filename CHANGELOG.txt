@@ -1,3 +1,11 @@
+Party Questie Forever 0.2.0-beta1
+
+- Added Party pane size in Options > AddOns > Party Questie Forever: Follow Questie (default) or Manual size for Tabbed layout.
+- Manual size keeps the Party Quests pane's saved width and height when Questie shrinks to only a few quests. Drag its bottom-right corner to resize; long logs scroll inside the pane.
+- The pane continues to follow Questie's position, scale and appearance. Questie's own tracker dimensions are not changed.
+- Sizing mode changes queue until combat ends. Resizing is unavailable during combat or while the pane is collapsed; an interrupted drag retains its expanded dimensions.
+- Checked against Party Quests Forever 1.2.0, 1.2.1-beta2 and 1.2.2 with automated integration fixtures. Live in-game resizing validation is pending.
+
 Party Questie Forever 0.1.0
 
 - Initial release for WoW Forever.
@@ -8,3 +16,4 @@ Party Questie Forever 0.1.0
 
 Requires Party Quests Forever 1.2.0 or later and Questie. Install alongside both addons.
 Compatibility checks passed against PQF 1.2.0 and 1.2.1-beta2; initial in-game tab appearance confirmed.
+

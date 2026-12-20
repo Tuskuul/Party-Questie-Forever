@@ -45,8 +45,10 @@ events:SetScript("OnEvent",function(self,_,name)
     PartyQuestieForeverDB=host.readable(PartyQuestieForeverDB) and PartyQuestieForeverDB or {}
     P.db=PartyQuestieForeverDB
     if P.db.layout~="tabs" and P.db.layout~="sidebar" then P.db.layout="tabs" end
+    if P.db.sizeMode~="manual" then P.db.sizeMode="follow" end
     if P.InitSettings then P:InitSettings() end
     host:InvalidateTrackerIntegration(true);host:TrackerIntegrationTick()
     if host.SyncSettings then host:SyncSettings() end
     self:UnregisterEvent("ADDON_LOADED")
 end)
+

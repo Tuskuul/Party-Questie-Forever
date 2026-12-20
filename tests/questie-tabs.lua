@@ -104,7 +104,7 @@ for _,name in ipairs({'Core.lua','QuestieCompatibility.lua','TrackerIntegration.
  assert(loadfile(name))('SimplyPartyQuests',A)
 end
 local P={}
-for _,name in ipairs({'Bootstrap.lua','TrackerTabs.lua','QuestieTabs.lua','Settings.lua'}) do
+for _,name in ipairs({'Bootstrap.lua','TrackerTabs.lua','QuestieTabs.lua','Sizing.lua','Settings.lua'}) do
  assert(loadfile('PartyQuestieForever/'..name))('PartyQuestieForever',P)
 end
 local engine=A.events
@@ -147,6 +147,51 @@ assert(root.scripts.OnMouseDown==originalClick,'Questie drag script replaced')
 root.scale=0.8;root.left=1000;root.width=360;A:TrackerIntegrationTick()
 assert(f.scale==0.8 and f.width==360 and f.point[4]==1000)
 root.height=25;A:TrackerIntegrationTick();assert(f.heightLimit==600,'minimized tracker crushed party rows')
+-- Manual dimensions remain independent of Questie's quest count and party content.
+local startCount,stopCount=0,0
+function f:StartSizing(direction) assert(not locked and direction=='BOTTOMRIGHT');startCount=startCount+1 end
+function f:StopMovingOrSizing() stopCount=stopCount+1 end
+assert(P:SizeMode()=='follow' and not P.resizeGrip.shown,'default stopped following Questie')
+P.db.manualWidth=400;P.db.manualHeight=480;P:SetSizeMode('manual')
+root.width=260;root.height=130;A:TrackerIntegrationTick()
+assert(f.width==400 and f.height==480 and f.heightLimit==480,'manual pane followed shrinking Questie')
+f.contentHeight=1;A:TrackerIntegrationTick()
+assert(f.height==480 and f.maxScroll==0,'manual pane shrank to short party content')
+f.contentHeight=900;A:TrackerIntegrationTick()
+assert(f.height==480 and f.maxScroll>0,'manual pane did not scroll overflowing logs')
+assert(P.resizeGrip.shown,'manual Party tab has no resize grip')
+P.resizeGrip.scripts.OnMouseDown(P.resizeGrip,'LeftButton')
+assert(P.resizing and startCount==1)
+f:SetSize(500,560);A:TrackerIntegrationTick()
+assert(f.width==500 and f.height==560,'normal tick fought active dragging')
+P.resizeGrip.scripts.OnMouseUp(P.resizeGrip,'LeftButton')
+assert(not P.resizing and stopCount==1 and P.db.manualWidth==500 and P.db.manualHeight==560,'drag size not saved')
+A:TrackerIntegrationTick();root.width=280;root.height=180;A:TrackerIntegrationTick()
+assert(f.width==500 and f.height==560 and root.width==280 and root.height==180,'manual sizing changed Questie or lost saved size')
+A:SelectTrackerTab('objectives');assert(not P.resizeGrip.shown)
+A:SelectTrackerTab('party');assert(P.resizeGrip.shown and f.width==500 and f.height==560)
+locked=true;P:SetSizeMode('follow');A:TrackerIntegrationTick()
+assert(P:SizeMode()=='manual' and P.pendingSizeMode=='follow' and not P.resizeGrip.shown,'combat mode change was not deferred')
+P.resizeGrip.scripts.OnMouseDown(P.resizeGrip,'LeftButton');assert(not P.resizing and startCount==1,'drag started in combat')
+locked=false;A:TrackerIntegrationTick()
+assert(P:SizeMode()=='follow' and not P.pendingSizeMode and f.width==280 and f.heightLimit==180,'queued follow mode did not resume')
+P:SetSizeMode('manual');assert(f.width==500 and f.height==560,'toggle did not restore saved dimensions')
+root.top=300;A:TrackerIntegrationTick();assert(f.heightLimit==292 and P.db.manualHeight==560,'screen clamp lost saved size')
+root.top=850;A:TrackerIntegrationTick();assert(f.height==560,'moving back did not restore size')
+P.db.manualWidth=0/0;P.db.manualHeight=math.huge;A:TrackerIntegrationTick()
+assert(f.width==340 and f.height==420,'invalid saved dimensions were not sanitized')
+P.db.manualWidth=500;P.db.manualHeight=560
+-- An interrupted drag must not save the collapsed combat header as its height.
+A:TrackerIntegrationTick();P.resizeGrip.scripts.OnMouseDown(P.resizeGrip,'LeftButton')
+f:SetSize(510,570);A:TrackerIntegrationTick()
+locked=true;A:TrackerIntegrationTick()
+P.resizeGrip.scripts.OnHide(P.resizeGrip)
+assert(not P.resizing and P.db.manualWidth==510 and P.db.manualHeight==570,'combat interruption saved collapsed dimensions')
+locked=false;A:TrackerIntegrationTick()
+assert(f.height==570,'combat restore lost manual height')
+P:SetSizeMode('follow');root.width=340;root.height=600;A:TrackerIntegrationTick()
+assert(not P.resizeGrip.shown and A.db.manualWidth==nil,'manual settings leaked into PQF')
+
 locked=true;A:SelectTrackerTab('objectives');assert(t.pending=='objectives' and not root:IsVisible())
 A:TrackerIntegrationTick();assert(f.viewCollapsed and not f.scroll.shown)
 A:SetViewCollapsed(false);assert(f.scroll.shown,'combat party reopening failed')
@@ -198,4 +243,5 @@ assert(loadfile('PartyQuestieForever/TrackerTabs.lua'))('PartyQuestieForever',mi
 assert(loadfile('PartyQuestieForever/QuestieTabs.lua'))('PartyQuestieForever',missing)
 assert(loadfile('PartyQuestieForever/Settings.lua'))('PartyQuestieForever',missing)
 PartyQuestsForeverAPI=api
-print('PASS: separate companion depends on one PQF engine, owns isolated settings, fails cleanly on an older host; Questie tabs share one viewport, preserve update/drag/profile ownership, restore dock/parents, retain solo tabs, queue combat switches, follow scale/movement, preserve hidden intent, and switch providers without native writes')
+print('PASS: separate companion depends on one PQF engine, owns isolated settings, fails cleanly on an older host; Questie tabs share one viewport, preserve update/drag/profile ownership, restore dock/parents, retain solo tabs, queue combat switches, follow scale/movement, preserve hidden intent, manual resizing/saved bounds/short-content independence/combat interruption, and switch providers without native writes')
+

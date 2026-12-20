@@ -5,6 +5,10 @@ function P:SyncSettings()
     if not self.buttons then return end
     self.buttons.tabs:SetChecked(self:Layout()=="tabs")
     self.buttons.sidebar:SetChecked(self:Layout()=="sidebar")
+    if self.buttons.follow then
+        self.buttons.follow:SetChecked(self:SizeMode()=="follow")
+        self.buttons.manual:SetChecked(self:SizeMode()=="manual")
+    end
 end
 function P:PatchHostSettings()
     local c=A.settingsControls
@@ -53,8 +57,19 @@ function P:InitSettings()
         self.buttons[key]=button
     end
     text("Tabbed shares one tracker area. Use Objectives to move or resize Questie. Layout changes made during combat apply afterward.","GameFontHighlightSmall",16,-216)
+    text("Party pane size (Tabbed layout)","GameFontNormal",16,-264)
+    for i,choice in ipairs({{"follow","Follow Questie"},{"manual","Manual size"}}) do
+        local key,caption=choice[1],choice[2]
+        local radio=CreateFrame("CheckButton",nil,panel,"UIRadioButtonTemplate")
+        radio:SetSize(24,24);radio:SetPoint("TOPLEFT",16,-288-(i-1)*34)
+        local label=radio:CreateFontString(nil,"ARTWORK","GameFontHighlight")
+        label:SetPoint("LEFT",radio,"RIGHT",4,0);label:SetText(caption)
+        radio:SetScript("OnClick",function() P:SetSizeMode(key);P:SyncSettings() end)
+        self.buttons[key]=radio
+    end
+    text("Follow Questie adjusts to its tracker. Manual size keeps your saved width and height; drag the Party Quests pane's bottom-right corner to resize. Position and scale continue to follow Questie. Sizing changes apply after combat.","GameFontHighlightSmall",16,-368)
     local open=CreateFrame("Button",nil,panel,"UIPanelButtonTemplate")
-    open:SetSize(240,26);open:SetPoint("TOPLEFT",16,-276);open:SetText("Open Party Quests settings")
+    open:SetSize(240,26);open:SetPoint("TOPLEFT",16,-442);open:SetText("Open Party Quests settings")
     open:SetScript("OnClick",function() A:OpenSettings() end)
     panel:SetScript("OnShow",function() P:SyncSettings() end)
     if Settings and Settings.RegisterCanvasLayoutCategory and Settings.RegisterAddOnCategory then
@@ -63,3 +78,4 @@ function P:InitSettings()
     elseif InterfaceOptions_AddCategory then InterfaceOptions_AddCategory(panel) end
     self:SyncSettings()
 end
+

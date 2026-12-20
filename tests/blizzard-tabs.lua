@@ -106,7 +106,7 @@ end
 assert(loadfile('QuestieDock.lua'))('SimplyPartyQuests',A)
 assert(loadfile('PluginAPI.lua'))('SimplyPartyQuests',A)
 local P={}
-for _,name in ipairs({'Bootstrap.lua','TrackerTabs.lua','QuestieTabs.lua','Settings.lua'}) do
+for _,name in ipairs({'Bootstrap.lua','TrackerTabs.lua','QuestieTabs.lua','Sizing.lua','Settings.lua'}) do
  assert(loadfile('PartyQuestieForever/'..name))('PartyQuestieForever',P)
 end
 assert(P.host==A,'companion failed to register')
@@ -266,3 +266,4 @@ assert(A.partyTrackerButton.shown,'side-by-side launcher was not restored')
 local file=assert(io.open('Settings.lua'));local settings=file:read('*a');file:close()
 assert(settings:find('"layoutSidebar","Side by Side"',1,true) and settings:find('"layoutTabs","Tabbed"',1,true),'layout names did not match requested labels')
 print('PASS: default tracker tab selection, same-space geometry, native visibility guards, combat queues/collapse/restore/opt-out, owned row updates, pending layout, toolbar restoration, persistent solo/group tab availability, solo override, Questie isolation, saved defaults and secure-API fallback')
+

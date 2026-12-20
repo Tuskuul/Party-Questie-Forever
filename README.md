@@ -24,13 +24,15 @@ The package contains only the companion. Keep your current `SimplyPartyQuests` a
 
 Open **Options > AddOns > Party Questie Forever** and choose **Tabbed** (default) or **Side by Side**. In Tabbed mode, click Objectives or Party Quests to switch views. Both tabs remain available while solo. Use the Objectives view to move or resize Questie's tracker.
 
+Under **Party pane size (Tabbed layout)** choose **Follow Questie** (default) or **Manual size**. Follow Questie adjusts dynamically with its tracker. Manual size keeps a saved width and height even when Questie has only a few quests; drag the **bottom-right corner of the Party Quests pane** to resize it. Long party logs scroll inside that size. Position and scale continue to follow Questie, and the Objectives view retains Questie's own sizing.
+
 The party view follows Questie's backdrop, border, opacity and scale. Tab and layout changes requested during combat queue until combat ends. The companion saves its layout separately in `PartyQuestieForeverDB`.
 
 Disable the companion and reload to return to Party Quests Forever's normal Questie dock.
 
 ## Compatibility and support
 
-Version 0.1.0 was checked against stable PQF 1.2.0 and PQF 1.2.1-beta2. Automated checks cover tracker ownership, tab visibility, movement, scaling, combat queues and transitions between Questie and Blizzard providers. In-game appearance has been confirmed; please report client-specific errors with your addon versions and reproduction steps.
+Version 0.2.0-beta1 adds manual Party pane sizing. Automated compatibility checks cover PQF 1.2.0, 1.2.1-beta2 and stable 1.2.2. Automated checks cover tracker ownership, tab visibility, movement, scaling, manual resizing and saved dimensions, short/overflowing logs, screen limits, combat queues and transitions between Questie and Blizzard providers. In-game appearance has been confirmed; please report client-specific errors with your addon versions and reproduction steps.
 
 Report issues in this repository. This is an independent companion and is not an official Questie release.
 
@@ -41,3 +43,4 @@ The repository packages as `PartyQuestieForever`. Version tags trigger CurseForg
 ## License
 
 GPL-3.0-only; see [LICENSE](LICENSE).
+

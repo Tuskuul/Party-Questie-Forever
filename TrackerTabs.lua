@@ -199,6 +199,8 @@ function A:TrackerTabsTick()
         if not number(scale) or not number(ui) or not finite(left) or not number(top) or not number(width) then
             self:LeaveTrackerTabs();return false
         end
+        local height
+        if questie and P.PaneSize then width,height=P:PaneSize(native,t,width) end
         local ratio=scale/ui
         if not number(ratio) or ratio>100 then self:LeaveTrackerTabs();return false end
         local f=self.sidebar
@@ -211,7 +213,7 @@ function A:TrackerTabsTick()
         t.bar:ClearAllPoints();t.bar:SetPoint("BOTTOMLEFT",UIParent,"BOTTOMLEFT",left,top+2)
         t.bar:SetWidth(math.max(240,math.min(640,width)))
         f:SetWidth(math.max(240,math.min(640,width)))
-        f.heightLimit=questie and self:QuestieTabsHeight(native,t) or self:TrackerSidebarHeightLimit(native)
+        f.heightLimit=height or (questie and self:QuestieTabsHeight(native,t) or self:TrackerSidebarHeightLimit(native))
         f.headerOffset=0;f.title:Hide();f.headerArt:Hide()
         f.share:ClearAllPoints();f.share:SetPoint("TOPLEFT",f,"TOPLEFT",7,-3)
         f.refresh:ClearAllPoints();f.refresh:SetPoint("LEFT",f.share,"RIGHT",6,0)
@@ -302,3 +304,4 @@ function A:TrackerTabsTick()
     if not self.integration.pendingTrackerLayout then self.integration.pendingTrackerLayoutKey=nil end
     return active
 end
+

@@ -21,6 +21,7 @@ jobs:
         host:
           - 939dd87d598e0a7ce04a59a068e7b7104ed68c4b
           - 735f2f0c1a643728bda98de7457d81fda3138f96
+          - d1ed035cccad51f1d6a232d37e9efc549ec2e692
     steps:
       - uses: actions/checkout@v4
       - name: Install Lua
@@ -39,7 +40,7 @@ jobs:
       - name: Load companion into host test fixture
         run: |
           mkdir -p .test-host/PartyQuestieForever
-          cp Bootstrap.lua TrackerTabs.lua QuestieTabs.lua Settings.lua .test-host/PartyQuestieForever/
+          cp Bootstrap.lua TrackerTabs.lua QuestieTabs.lua Sizing.lua Settings.lua .test-host/PartyQuestieForever/
       - name: Test Questie and Blizzard providers
         working-directory: .test-host
         run: |
@@ -62,3 +63,4 @@ jobs:
           RELEASE_COMMIT: ${{ github.sha }}
           PREVIOUS_COMMIT: ${{ github.event.before }}
         run: python3 tools/auto_tag.py --branch "$RELEASE_BRANCH" --commit "$RELEASE_COMMIT" --previous "$PREVIOUS_COMMIT"
+
